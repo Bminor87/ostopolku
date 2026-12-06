@@ -618,7 +618,7 @@ export function ProsessiArvio() {
                         / 5
                     </span>
                 </p>
-                <StarRating score={1.9} size={72} />
+                <StarRating score={1.9} size={72} duration={1800} />
                 <p className="text-[24px] leading-snug text-pretty text-muted-foreground">
                     Trustpilot 6.12.2026: 489 arvostelua, joista 75 % yhden
                     tähden. NI ei ole vastannut kielteisiin arvioihin.

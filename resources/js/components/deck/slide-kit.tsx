@@ -1,8 +1,8 @@
 import { Check, Minus, X } from 'lucide-react';
 import type { CSSProperties, ReactNode } from 'react';
-import { useEffect, useState } from 'react';
 import { DeckCite } from '@/components/deck/deck-cite';
 import type { DeckCiteItem } from '@/components/deck/types';
+import { useCountUp } from '@/hooks/use-count-up';
 import { useDeckStep } from '@/hooks/use-deck-step';
 import { cn } from '@/lib/utils';
 
@@ -141,33 +141,7 @@ export function CountUp({
     suffix?: string;
     className?: string;
 }) {
-    const step = useDeckStep();
-    const isActive = step >= at;
-    const [progress, setProgress] = useState(0);
-
-    useEffect(() => {
-        if (!isActive) {
-            return;
-        }
-
-        let frame = 0;
-        const startedAt = performance.now();
-        const tick = (time: number) => {
-            const linear = Math.min((time - startedAt) / duration, 1);
-
-            setProgress(1 - Math.pow(1 - linear, 3));
-
-            if (linear < 1) {
-                frame = requestAnimationFrame(tick);
-            }
-        };
-
-        frame = requestAnimationFrame(tick);
-
-        return () => cancelAnimationFrame(frame);
-    }, [isActive, duration]);
-
-    const shown = isActive ? value * progress : 0;
+    const shown = value * useCountUp(useDeckStep() >= at, duration);
 
     return (
         <span className={cn('tabular-nums', className)}>

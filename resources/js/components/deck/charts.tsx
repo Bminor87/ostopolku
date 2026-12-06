@@ -1,5 +1,6 @@
 import { Star } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { useCountUp } from '@/hooks/use-count-up';
 import { useDeckStep } from '@/hooks/use-deck-step';
 import { cn } from '@/lib/utils';
 
@@ -260,27 +261,30 @@ export function RadarChart({
 }
 
 /**
- * A star rating that fills up to the given score once revealed.
+ * A star rating that fills up to the given score once revealed. With the
+ * same duration it fills in step with a `CountUp` of the same score.
  */
 export function StarRating({
     score,
     max = 5,
     at = 0,
     size = 64,
+    duration = 1400,
     color = 'var(--brand)',
 }: {
     score: number;
     max?: number;
     at?: number;
     size?: number;
+    duration?: number;
     color?: string;
 }) {
-    const isVisible = useDeckStep() >= at;
+    const shown = score * useCountUp(useDeckStep() >= at, duration);
 
     return (
         <div className="flex gap-2" aria-label={`${score} / ${max}`}>
             {Array.from({ length: max }, (_, index) => {
-                const fill = Math.min(Math.max(score - index, 0), 1);
+                const fill = Math.min(Math.max(shown - index, 0), 1);
 
                 return (
                     <span
@@ -293,11 +297,8 @@ export function StarRating({
                             strokeWidth={1.5}
                         />
                         <span
-                            className="absolute inset-y-0 left-0 overflow-hidden transition-[width] duration-1000 ease-out"
-                            style={{
-                                width: isVisible ? `${fill * 100}%` : '0%',
-                                transitionDelay: `${index * 180}ms`,
-                            }}
+                            className="absolute inset-y-0 left-0 overflow-hidden"
+                            style={{ width: `${fill * 100}%` }}
                         >
                             <Star
                                 className="block"
