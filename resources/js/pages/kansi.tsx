@@ -4,7 +4,9 @@ import {
     BookOpen,
     Bot,
     Building2,
+    FileText,
     Map,
+    MonitorPlay,
     Sparkles,
     UserRound,
     UsersRound,
@@ -12,6 +14,7 @@ import {
 import type { LucideIcon } from 'lucide-react';
 import { Reveal } from '@/components/reveal';
 import { sections } from '@/data/sections';
+import { kasikirjoitus, markkinointimix } from '@/routes';
 
 const sectionDetails: Record<
     string,
@@ -136,8 +139,50 @@ export default function Kansi() {
             </section>
 
             <section className="mx-auto max-w-6xl px-4 pb-10 sm:px-6">
+                <Reveal className="relative overflow-hidden rounded-3xl border border-brand/50 bg-gradient-to-br from-brand/20 via-card/70 to-segment-a/20 p-6 backdrop-blur sm:p-8">
+                    <div className="flex flex-col gap-6 lg:flex-row lg:items-center">
+                        <div className="flex-1">
+                            <p className="flex flex-wrap items-center gap-2 text-xs font-medium">
+                                <span className="rounded-full bg-brand px-3 py-1 text-brand-foreground">
+                                    Oppimistehtävä 2
+                                </span>
+                                <span className="text-muted-foreground">
+                                    Uusi · 6.12.2026
+                                </span>
+                            </p>
+                            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+                                Markkinointimix: NI 360 ja seitsemän
+                                kilpailukeinoa
+                            </h2>
+                            <p className="mt-2 max-w-2xl text-muted-foreground">
+                                Koko ruudun esitys, jota ohjataan
+                                nuolinäppäimillä. Mukana esittäjän näkymä ja
+                                ladattava käsikirjoitus.
+                            </p>
+                        </div>
+                        <div className="flex flex-wrap gap-3">
+                            <Link
+                                href={markkinointimix.url()}
+                                className="flex clickable items-center gap-2 rounded-full bg-brand px-6 py-3 font-semibold text-brand-foreground shadow-lg shadow-brand/30"
+                            >
+                                <MonitorPlay className="size-5" />
+                                Avaa esitys
+                            </Link>
+                            <Link
+                                href={kasikirjoitus.url()}
+                                className="flex clickable items-center gap-2 rounded-full border border-border bg-card/70 px-6 py-3 font-semibold"
+                            >
+                                <FileText className="size-5" />
+                                Käsikirjoitus
+                            </Link>
+                        </div>
+                    </div>
+                </Reveal>
+            </section>
+
+            <section className="mx-auto max-w-6xl px-4 pb-10 sm:px-6">
                 <h2 className="mb-4 text-sm font-semibold tracking-widest text-muted-foreground uppercase">
-                    Sisältö
+                    Oppimistehtävä 1: sisältö
                 </h2>
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     {sections.slice(1).map((section, index) => {

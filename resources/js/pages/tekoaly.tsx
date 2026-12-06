@@ -238,6 +238,78 @@ export default function Tekoaly() {
                     </Reveal>
                 </div>
             </Section>
+
+            <Section>
+                <SectionTitle kicker="Oppimistehtävä 2">
+                    Tekoäly markkinointimix-esityksessä
+                </SectionTitle>
+                <Reveal className="rounded-3xl border border-border bg-card/70 p-6">
+                    <p className="text-muted-foreground">
+                        Tein markkinointimix-esityksen ja sen käsikirjoituksen
+                        6.12.2026 samalla työkalulla, Claude Codella. Kielimalli
+                        oli Claude Fable 5.2.
+                    </p>
+                    <div className="mt-5 grid gap-4 md:grid-cols-2">
+                        <div className="rounded-2xl bg-segment-c/10 p-4">
+                            <p className="text-xs font-semibold tracking-widest text-segment-c uppercase">
+                                Minä
+                            </p>
+                            <ul className="mt-2 list-disc space-y-1.5 pl-5">
+                                <li>
+                                    Päätin toteutustavan: interaktiivinen
+                                    esitys, esittäjän näkymä ja ladattava
+                                    käsikirjoitus.
+                                </li>
+                                <li>
+                                    Toimitin kurssimateriaalit, tehtävänannon ja
+                                    arviointikriteerit.
+                                </li>
+                                <li>
+                                    Hyväksyin suunnitelman ja päätin
+                                    teorialähteistä sekä siitä, että teen ja
+                                    esitän työn yksin.
+                                </li>
+                                <li>
+                                    Vastaan sisällön oikeellisuudesta ja
+                                    tarkistan viitteet ennen palautusta.
+                                </li>
+                            </ul>
+                        </div>
+                        <div className="rounded-2xl bg-segment-a/10 p-4">
+                            <p className="text-xs font-semibold tracking-widest text-segment-a uppercase">
+                                Tekoäly
+                            </p>
+                            <ul className="mt-2 list-disc space-y-1.5 pl-5">
+                                <li>
+                                    Luki kurssidiat ja teki viisi rinnakkaista
+                                    tiedonhakua verkosta.
+                                </li>
+                                <li>
+                                    Otti kuvakaappaukset NI:n julkisista
+                                    kanavista.
+                                </li>
+                                <li>
+                                    Ohjelmoi esityksen ja kirjoitti diojen
+                                    tekstien ja käsikirjoituksen luonnoksen.
+                                </li>
+                                <li>
+                                    Ehdotti analyysin pisteytyksen ja
+                                    kehitysehdotukset.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+                        Rajoitukset: tekoäly ei päässyt lukemaan kirjautumisen
+                        takana olevia palveluja eikä Bergströmin ja Leppäsen
+                        kirjaa. Kirjaan viitataan kurssidioissa mainittujen
+                        lukujen mukaan. Kohdat, joista ei löytynyt julkista
+                        tietoa, on merkitty esityksessä omiksi arvioiksi.
+                        Tekoälyä ei ole merkitty lähteeksi
+                        <Cite refs="hh-libguide" />.
+                    </p>
+                </Reveal>
+            </Section>
         </>
     );
 }

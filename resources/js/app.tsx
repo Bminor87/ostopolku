@@ -6,9 +6,12 @@ import SiteLayout from '@/layouts/site-layout';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
+/** Pages that fill the whole window and bring their own navigation. */
+const standalonePages = new Set(['markkinointimix', 'kasikirjoitus']);
+
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
-    layout: () => SiteLayout,
+    layout: (name) => (standalonePages.has(name) ? null : SiteLayout),
     strictMode: true,
     withApp(app) {
         return (

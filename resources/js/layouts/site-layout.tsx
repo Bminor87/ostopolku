@@ -1,10 +1,10 @@
 import { Link, router, usePage } from '@inertiajs/react';
-import { ArrowLeft, ArrowRight, BookOpen } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, MonitorPlay } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { sections } from '@/data/sections';
 import { cn } from '@/lib/utils';
-import { lahteet } from '@/routes';
+import { lahteet, markkinointimix } from '@/routes';
 
 function useScrollProgress(): number {
     const [progress, setProgress] = useState(0);
@@ -126,6 +126,15 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
                             );
                         })}
                     </nav>
+
+                    <Link
+                        href={markkinointimix.url()}
+                        title="Oppimistehtävä 2: Markkinointimix-esitys"
+                        className="flex shrink-0 items-center gap-1.5 rounded-full bg-brand px-3 py-1.5 text-xs font-semibold text-brand-foreground transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand/40 sm:text-sm"
+                    >
+                        <MonitorPlay className="size-4" />
+                        Esitys
+                    </Link>
 
                     <Link
                         href={lahteet.url()}

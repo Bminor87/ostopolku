@@ -75,6 +75,26 @@
     --animate-pop: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
     --animate-draw: draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) both;
 
+    --animate-deck-in-forward: deck-in-forward 0.75s
+        cubic-bezier(0.22, 1, 0.36, 1) both;
+    --animate-deck-in-back: deck-in-back 0.75s cubic-bezier(0.22, 1, 0.36, 1)
+        both;
+    --animate-deck-out-forward: deck-out-forward 0.6s
+        cubic-bezier(0.55, 0, 0.78, 0.5) both;
+    --animate-deck-out-back: deck-out-back 0.6s cubic-bezier(0.55, 0, 0.78, 0.5)
+        both;
+    --animate-deck-zoom-in: deck-zoom-in 0.9s cubic-bezier(0.22, 1, 0.36, 1)
+        both;
+    --animate-deck-zoom-out: deck-zoom-out 0.6s ease-in both;
+    --animate-deck-rise-in: deck-rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1)
+        both;
+    --animate-deck-fade-out: deck-fade-out 0.5s ease-in both;
+    --animate-deck-drift: deck-drift 26s ease-in-out infinite;
+    --animate-deck-pulse: deck-pulse 2.4s ease-in-out infinite;
+    --animate-deck-dash: deck-dash 1.2s linear infinite;
+    --animate-deck-flow: deck-flow 0.9s linear infinite;
+    --animate-deck-flow-y: deck-flow-y 0.9s linear infinite;
+
     @keyframes fade-up {
         from {
             opacity: 0;
@@ -134,6 +154,155 @@
             stroke-dashoffset: 0;
         }
     }
+
+    @keyframes deck-in-forward {
+        from {
+            opacity: 0;
+            transform: translateX(7%) scale(0.97);
+            filter: blur(14px);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+            filter: none;
+        }
+    }
+
+    @keyframes deck-in-back {
+        from {
+            opacity: 0;
+            transform: translateX(-7%) scale(0.97);
+            filter: blur(14px);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+            filter: none;
+        }
+    }
+
+    @keyframes deck-out-forward {
+        from {
+            opacity: 1;
+            transform: none;
+            filter: none;
+        }
+        to {
+            opacity: 0;
+            transform: translateX(-7%) scale(0.97);
+            filter: blur(14px);
+        }
+    }
+
+    @keyframes deck-out-back {
+        from {
+            opacity: 1;
+            transform: none;
+            filter: none;
+        }
+        to {
+            opacity: 0;
+            transform: translateX(7%) scale(0.97);
+            filter: blur(14px);
+        }
+    }
+
+    @keyframes deck-zoom-in {
+        from {
+            opacity: 0;
+            transform: scale(1.25);
+            filter: blur(20px);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+            filter: none;
+        }
+    }
+
+    @keyframes deck-zoom-out {
+        from {
+            opacity: 1;
+            transform: none;
+        }
+        to {
+            opacity: 0;
+            transform: scale(0.8);
+        }
+    }
+
+    @keyframes deck-rise-in {
+        from {
+            opacity: 0;
+            transform: translateY(9%);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    @keyframes deck-fade-out {
+        from {
+            opacity: 1;
+        }
+        to {
+            opacity: 0;
+        }
+    }
+
+    @keyframes deck-drift {
+        0%,
+        100% {
+            transform: translate(0, 0) scale(1);
+        }
+        33% {
+            transform: translate(6%, 4%) scale(1.08);
+        }
+        66% {
+            transform: translate(-4%, 7%) scale(0.95);
+        }
+    }
+
+    @keyframes deck-pulse {
+        0%,
+        100% {
+            opacity: 0.55;
+            transform: scale(1);
+        }
+        50% {
+            opacity: 1;
+            transform: scale(1.06);
+        }
+    }
+
+    @keyframes deck-dash {
+        to {
+            stroke-dashoffset: -24;
+        }
+    }
+
+    @keyframes deck-flow {
+        to {
+            background-position: 28px 0;
+        }
+    }
+
+    @keyframes deck-flow-y {
+        to {
+            background-position: 0 28px;
+        }
+    }
+}
+
+/*
+ * The accent colour of the presentation stage follows the current section.
+ * Registering it as a colour lets the browser animate the change.
+ */
+@property --deck-accent {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
 }
 
 /*
@@ -246,6 +415,53 @@
     --segment-b: oklch(0.74 0.17 350);
     --segment-c: oklch(0.76 0.14 165);
     --segment-d: oklch(0.72 0.14 240);
+}
+
+/*
+ * Theme colours are resolved where they are declared, so a `.dark` scope
+ * nested inside a light page (the presentation stage) has to map them again
+ * to pick up the dark palette.
+ */
+.dark {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-brand: var(--brand);
+    --color-brand-foreground: var(--brand-foreground);
+    --color-brand-soft: var(--brand-soft);
+    --color-segment-a: var(--segment-a);
+    --color-segment-b: var(--segment-b);
+    --color-segment-c: var(--segment-c);
+    --color-segment-d: var(--segment-d);
 }
 
 @layer base {
