@@ -11,20 +11,12 @@ const openstax = (chapter: string): DeckCiteItem => ({
 });
 
 /**
- * The sources cited on each slide, in presentation order. The order matters:
- * sources that share an author and a year get their "a, b, c" letters in the
- * order in which they are first cited here.
+ * The sources cited on each slide: first the spoken presentation in order,
+ * then the appendix slides. The order matters: sources that share an author
+ * and a year get their "a, b, c" letters in the order in which they are first
+ * cited here.
  */
 export const slideSources: [slideId: string, sources: DeckCiteItem[]][] = [
-    [
-        'kehys',
-        [
-            'hh-tuote',
-            bl('4'),
-            { id: 'openstax', at: 'luku 1.2', full: true },
-            'goi',
-        ],
-    ],
     [
         'yritys',
         [
@@ -38,16 +30,14 @@ export const slideSources: [slideId: string, sources: DeckCiteItem[]][] = [
             'mullen-uk',
         ],
     ],
-    ['tarjooma', ['hh-tuote', bl('4.2'), openstax('9.2'), 'ni-home', 'ni-nks']],
     [
-        'tuote-360',
+        'tarjooma',
         [
             'hh-tuote',
             bl('4.2'),
-            openstax('9.1'),
-            'ni-360',
-            'ni-included',
-            'ni-faq',
+            { id: 'openstax', at: 'luku 9.2', full: true },
+            'ni-home',
+            'ni-nks',
         ],
     ],
     [
@@ -63,7 +53,7 @@ export const slideSources: [slideId: string, sources: DeckCiteItem[]][] = [
         ],
     ],
     [
-        'brandi-identiteetti',
+        'brandi',
         [
             'hh-brandi',
             openstax('9.5'),
@@ -71,32 +61,9 @@ export const slideSources: [slideId: string, sources: DeckCiteItem[]][] = [
             'ni-about',
             'ni-360',
             'ni-forum-brand',
-        ],
-    ],
-    [
-        'brandi-maine',
-        [
-            'hh-brandi',
-            'ni-about',
-            'walden',
-            'kvr-awards',
             'sos-awards',
-            'ni-forum-brand',
             'nugent',
             'trustpilot',
-        ],
-    ],
-    [
-        'ansainta',
-        [
-            'hh-hinta',
-            bl('4.3'),
-            openstax('12.1'),
-            'ni-360',
-            'ni-komplete',
-            'ni-update-prices',
-            'ni-home',
-            'ni-nks',
         ],
     ],
     [
@@ -106,6 +73,9 @@ export const slideSources: [slideId: string, sources: DeckCiteItem[]][] = [
             bl('4.3'),
             openstax('12.4'),
             'ni-360',
+            'ni-komplete',
+            'ni-home',
+            'ni-nks',
             'ni-edu',
             'ni-update-prices',
             'kirn-massive',
@@ -142,41 +112,14 @@ export const slideSources: [slideId: string, sources: DeckCiteItem[]][] = [
             openstax('17.3'),
             'ni-terms',
             'ni-shop-faq',
-            'ni-shipping',
             'ni-reseller-support',
             'ni-resellers',
             'dlx',
             'thomann',
-        ],
-    ],
-    [
-        'saatavuus',
-        [
-            'hh-saatavuus',
-            bl('4.4'),
             'ni-home',
             'ni-360',
             'ni-native-access',
             'ni-contact-support',
-            'ni-resellers',
-        ],
-    ],
-    [
-        'viestinta-muodot',
-        [
-            'hh-viestinta',
-            bl('5.2'),
-            openstax('13.1'),
-            'meta-ads',
-            'ni-cyber-sale',
-            'ni-forum',
-            'ni-press-superbooth',
-            'ni-edu',
-            'ni-press',
-            'ni-faq',
-            'ni-affiliate',
-            'ni-youtube',
-            'ni-home',
         ],
     ],
     [
@@ -216,27 +159,6 @@ export const slideSources: [slideId: string, sources: DeckCiteItem[]][] = [
         ],
     ],
     [
-        'mediakartta',
-        [
-            'hh-viestinta',
-            bl('5.4'),
-            'dlx',
-            'arturia-keylab',
-            'inmusic-pr',
-            'mullen-uk',
-        ],
-    ],
-    [
-        'ymparisto',
-        [
-            'hh-ymparisto',
-            bl('4.1'),
-            'ni-360',
-            'ni-native-access',
-            'ni-accessibility',
-        ],
-    ],
-    [
         'henkilosto',
         [
             'hh-ihmiset',
@@ -249,18 +171,6 @@ export const slideSources: [slideId: string, sources: DeckCiteItem[]][] = [
         ],
     ],
     [
-        'sisainen',
-        [
-            'hh-ihmiset',
-            bl('4.1'),
-            'williams',
-            'hinton-measures',
-            'ni-careers',
-            'ni-benefits',
-            'inmusic-careers',
-        ],
-    ],
-    [
         'palvelulupaus',
         [
             'hh-ihmiset',
@@ -269,18 +179,6 @@ export const slideSources: [slideId: string, sources: DeckCiteItem[]][] = [
             'ni-contact-support',
             'ni-forum-care',
             'ni-forum-support',
-        ],
-    ],
-    [
-        'prosessi',
-        [
-            'hh-ymparisto',
-            bl('4.1'),
-            'ni-360',
-            'ni-faq',
-            'ni-help-360',
-            'ni-terms',
-            'ni-native-access',
         ],
     ],
     [
@@ -331,6 +229,118 @@ export const slideSources: [slideId: string, sources: DeckCiteItem[]][] = [
     ],
     ['suositukset', ['slate', 'plugin-alliance', 'trustpilot']],
     ['reflektointi', ['hh-libguide', 'hh-tekoaly']],
+    [
+        'tuote-360',
+        [
+            'hh-tuote',
+            bl('4.2'),
+            openstax('9.1'),
+            'ni-360',
+            'ni-included',
+            'ni-faq',
+        ],
+    ],
+    [
+        'brandi-maine',
+        [
+            'hh-brandi',
+            'ni-about',
+            'walden',
+            'kvr-awards',
+            'sos-awards',
+            'ni-forum-brand',
+            'nugent',
+            'trustpilot',
+        ],
+    ],
+    [
+        'ansainta',
+        [
+            'hh-hinta',
+            bl('4.3'),
+            openstax('12.1'),
+            'ni-360',
+            'ni-komplete',
+            'ni-update-prices',
+            'ni-home',
+            'ni-nks',
+        ],
+    ],
+    [
+        'saatavuus',
+        [
+            'hh-saatavuus',
+            bl('4.4'),
+            'ni-home',
+            'ni-360',
+            'ni-native-access',
+            'ni-contact-support',
+            'ni-resellers',
+        ],
+    ],
+    [
+        'viestinta-muodot',
+        [
+            'hh-viestinta',
+            bl('5.2'),
+            openstax('13.1'),
+            'meta-ads',
+            'ni-cyber-sale',
+            'ni-forum',
+            'ni-press-superbooth',
+            'ni-edu',
+            'ni-press',
+            'ni-faq',
+            'ni-affiliate',
+            'ni-youtube',
+            'ni-home',
+        ],
+    ],
+    [
+        'mediakartta',
+        [
+            'hh-viestinta',
+            bl('5.4'),
+            'dlx',
+            'arturia-keylab',
+            'inmusic-pr',
+            'mullen-uk',
+        ],
+    ],
+    [
+        'ymparisto',
+        [
+            'hh-ymparisto',
+            bl('4.1'),
+            'ni-360',
+            'ni-native-access',
+            'ni-accessibility',
+        ],
+    ],
+    [
+        'sisainen',
+        [
+            'hh-ihmiset',
+            bl('4.1'),
+            'williams',
+            'hinton-measures',
+            'ni-careers',
+            'ni-benefits',
+            'inmusic-careers',
+        ],
+    ],
+    [
+        'prosessi',
+        [
+            'hh-ymparisto',
+            bl('4.1'),
+            'ni-360',
+            'ni-faq',
+            'ni-help-360',
+            'ni-terms',
+            'ni-native-access',
+        ],
+    ],
 ];
 
 const bySlide = new Map(slideSources);

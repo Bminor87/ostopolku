@@ -14,6 +14,14 @@ export type SlideDefinition = {
     title: string;
     /** Number of reveal steps after the slide's initial state. */
     steps: number;
+    /**
+     * Maps each step of the deck to a reveal step of the slide component, so
+     * that several reveals can share one key press. The last entry is used
+     * for any later step.
+     */
+    stepMap?: number[];
+    /** Appendix and reference slides that follow the spoken presentation. */
+    backMatter?: boolean;
     /** Sources cited on the slide, listed in its footer. */
     sources?: DeckCiteItem[];
     transition?: 'slide' | 'zoom' | 'rise';
@@ -37,3 +45,10 @@ export type SlideScript = {
 };
 
 export type DeckPosition = { index: number; step: number };
+
+/** Number of slides in the spoken presentation, before the back matter. */
+export function countMainSlides(slides: SlideDefinition[]): number {
+    const firstBackMatter = slides.findIndex((slide) => slide.backMatter);
+
+    return firstBackMatter === -1 ? slides.length : firstBackMatter;
+}

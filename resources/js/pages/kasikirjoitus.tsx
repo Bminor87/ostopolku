@@ -1,5 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import { Download, FileText, MonitorPlay, Printer } from 'lucide-react';
+import { countMainSlides } from '@/components/deck/types';
 import type { SlideDefinition, SlideScript } from '@/components/deck/types';
 import { slides } from '@/components/markkinointimix/slides';
 import { scriptsBySlide } from '@/data/markkinointimix/script';
@@ -23,20 +24,25 @@ const TITLE =
 const SUBTITLE =
     'Oppimistehtävä 2: Markkinointimix · MAR001HH1A Asiakasymmärrys ja markkinointi · Jesse Hellman · Haaga-Helia ammattikorkeakoulu';
 const PDF_PATH = '/tiedostot/markkinointimix-kasikirjoitus.pdf';
-const WORDS_PER_MINUTE = 125;
+/** Measured from the presenter's own recording, pauses and clicks included. */
+const WORDS_PER_MINUTE = 66;
+
+const talkSlides = slides.slice(0, countMainSlides(slides));
+const backMatterSlides = slides.slice(talkSlides.length);
 
 const instructions = [
     'Käsikirjoitus etenee samassa järjestyksessä kuin esitys. Jokaisella dialla on oma otsikkonsa ja numeronsa.',
     'Merkintä KLIKKAA tarkoittaa, että painat nuolta oikealle (tai klikkeriä) ennen kuin luet kappaleen: dialle ilmestyy silloin se asia, josta puhut.',
     'Kun dian teksti loppuu, seuraava painallus vaihtaa dian.',
     'Valistuneet arvaukset ja omat tulkinnat on merkitty erikseen. Ne on hyvä sanoa ääneen arvioiksi.',
+    `Puhuttava esitys päättyy Kiitos-diaan. Sen jälkeen tulevat lähdeluettelo ja liitediat (yhteensä ${backMatterSlides.length} diaa), joista ei puhuta.`,
 ];
 
-/** Groups the slides by section, in presentation order. */
+/** Groups the spoken slides by section, in presentation order. */
 const outline: OutlineSection[] = deckSections
     .map((section) => ({
         section,
-        slides: slides
+        slides: talkSlides
             .map((slide, index) => ({
                 number: index + 1,
                 slide,
@@ -51,16 +57,17 @@ const wordCount = Object.values(scriptsBySlide)
     .reduce((total, block) => total + block.text.split(/\s+/).length, 0);
 
 const clickCount =
-    slides.reduce((total, slide) => total + slide.steps, 0) + slides.length - 1;
+    talkSlides.reduce((total, slide) => total + slide.steps, 0) +
+    talkSlides.length -
+    1;
+
+const duration = `noin ${Math.round(wordCount / WORDS_PER_MINUTE)} min`;
 
 const stats = [
-    { value: String(slides.length), label: 'diaa' },
+    { value: String(talkSlides.length), label: 'puhuttavaa diaa' },
     { value: String(clickCount), label: 'painallusta' },
     { value: wordCount.toLocaleString('fi-FI'), label: 'sanaa' },
-    {
-        value: `noin ${Math.round(wordCount / WORDS_PER_MINUTE)} min`,
-        label: 'rauhallisella puhenopeudella',
-    },
+    { value: duration, label: 'nauhoituksesta mitatulla puhenopeudella' },
 ];
 
 function sectionHeading(section: DeckSection): string {
@@ -83,7 +90,7 @@ function buildDocument(): DocxParagraph[] {
         {
             runs: [
                 {
-                    text: `${slides.length} diaa · ${clickCount} painallusta · ${wordCount.toLocaleString('fi-FI')} sanaa · noin ${Math.round(wordCount / WORDS_PER_MINUTE)} minuuttia`,
+                    text: `${talkSlides.length} puhuttavaa diaa · ${clickCount} painallusta · ${wordCount.toLocaleString('fi-FI')} sanaa · ${duration}`,
                     bold: true,
                 },
             ],

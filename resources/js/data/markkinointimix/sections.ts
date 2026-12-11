@@ -34,7 +34,8 @@ export type DeckSectionKey =
     | 'vastuullisuus'
     | 'analyysi'
     | 'reflektointi'
-    | 'lahteet';
+    | 'lahteet'
+    | 'liitteet';
 
 export type DeckSection = {
     key: DeckSectionKey;
@@ -154,6 +155,14 @@ export const deckSections: DeckSection[] = [
         short: 'Lähteet',
         highlights: [],
         color: 'var(--brand)',
+    },
+    {
+        key: 'liitteet',
+        number: null,
+        title: 'Liitteet',
+        short: 'Liitteet',
+        highlights: [],
+        color: 'var(--segment-b)',
     },
 ];
 

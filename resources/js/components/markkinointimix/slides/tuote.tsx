@@ -122,10 +122,10 @@ export function Yritys() {
             </div>
 
             <Step at={3} className="mt-auto">
-                <Insight label="Miksi tällä on väliä">
-                    Analysoin markkinointimixiä yrityksessä, joka käy
-                    parhaillaan läpi historiansa suurinta muutosta. Se näkyy
-                    jokaisessa kilpailukeinossa.
+                <Insight label="Väitteeni">
+                    Tuote saa asiakkaan aloittamaan tilauksen. Jatkaako hän
+                    sitä, riippuu hinnasta ja palvelusta eli ihmisistä ja
+                    prosesseista. Juuri ne ovat NI:n heikoimmat kilpailukeinot.
                 </Insight>
             </Step>
         </SlideFrame>
@@ -466,14 +466,6 @@ export function Erottautuminen() {
                     </Panel>
                 </Step>
             </div>
-
-            <Step at={3}>
-                <Insight label="Oma tulkinta">
-                    Elinkaarella Kontakt ja Komplete ovat kypsiä tuotteita. NI
-                    360 on vasta kasvuvaiheessa, ja sen pitää vielä todistaa
-                    arvonsa.
-                </Insight>
-            </Step>
         </SlideFrame>
     );
 }

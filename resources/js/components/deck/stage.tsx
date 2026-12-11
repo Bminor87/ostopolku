@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { DeckCiteList } from '@/components/deck/deck-cite';
 import { SevenPRing } from '@/components/deck/seven-p-ring';
+import { countMainSlides } from '@/components/deck/types';
 import type { DeckPosition, SlideDefinition } from '@/components/deck/types';
 import { deckSections, getDeckSection } from '@/data/markkinointimix/sections';
 import { getDeckSource } from '@/data/markkinointimix/sources';
@@ -73,24 +74,68 @@ function exitAnimation(entering: SlideDefinition, direction: 1 | -1): string {
         : 'animate-deck-out-back';
 }
 
+/** How long a slide with a step map shows its bare state before revealing. */
+const INTRO_DELAY = 350;
+
 function SlideLayer({
     slide,
     step,
+    isLeaving = false,
     className,
 }: {
     slide: SlideDefinition;
     step: number;
+    isLeaving?: boolean;
     className?: string;
 }) {
     const SlideComponent = slide.component;
+    const [hasSettled, setHasSettled] = useState(isLeaving);
+
+    useEffect(() => {
+        const timer = setTimeout(() => setHasSettled(true), INTRO_DELAY);
+
+        return () => clearTimeout(timer);
+    }, []);
+
+    const { stepMap } = slide;
+    const mappedStep = stepMap
+        ? stepMap[Math.min(step, stepMap.length - 1)]
+        : step;
+    /*
+     * A slide that reveals several things on arrival starts from its bare
+     * state for a moment, so that their entrance animations still play.
+     */
+    const componentStep = stepMap && step === 0 && !hasSettled ? 0 : mappedStep;
 
     return (
         <div className={cn('absolute inset-0', className)}>
-            <DeckStepContext value={step}>
+            <DeckStepContext value={componentStep}>
                 <SlideComponent />
             </DeckStepContext>
         </div>
     );
+}
+
+/**
+ * The slide counter. The spoken presentation counts its own slides, and the
+ * reference list and the appendix that follow it are counted separately.
+ */
+export function formatSlideCounter(
+    slides: SlideDefinition[],
+    index: number,
+): string {
+    const mainCount = countMainSlides(slides);
+
+    if (index < mainCount) {
+        return `${index + 1} / ${mainCount}`;
+    }
+
+    const { section } = slides[index];
+    const sectionSlides = slides.filter(
+        (candidate) => candidate.backMatter && candidate.section === section,
+    );
+
+    return `${getDeckSection(section).short} ${sectionSlides.indexOf(slides[index]) + 1} / ${sectionSlides.length}`;
 }
 
 function StageChrome({
@@ -108,7 +153,10 @@ function StageChrome({
         typeof lastSource === 'string' &&
         getDeckSource(lastSource).cite.endsWith('.');
     const visibleSections = deckSections.filter((item) =>
-        slides.some((candidate) => candidate.section === item.key),
+        slides.some(
+            (candidate) =>
+                candidate.section === item.key && !candidate.backMatter,
+        ),
     );
 
     return (
@@ -152,7 +200,7 @@ function StageChrome({
                     {endsWithPeriod ? '' : '.'}
                 </p>
                 <p className="shrink-0 text-xl text-muted-foreground tabular-nums">
-                    {index + 1} / {slides.length}
+                    {formatSlideCounter(slides, index)}
                 </p>
             </div>
 
@@ -164,7 +212,9 @@ function StageChrome({
                             slideIndex,
                         }))
                         .filter(
-                            ({ candidate }) => candidate.section === item.key,
+                            ({ candidate }) =>
+                                candidate.section === item.key &&
+                                !candidate.backMatter,
                         );
                     const first = sectionSlides[0].slideIndex;
                     const progress = Math.min(
@@ -241,6 +291,7 @@ export function Stage({ slides, position, leaving, className }: StageProps) {
                         key={`leaving-${leavingSlide.id}`}
                         slide={leavingSlide}
                         step={leaving.step}
+                        isLeaving
                         className={cn(
                             'pointer-events-none',
                             exitAnimation(slide, leaving.direction),

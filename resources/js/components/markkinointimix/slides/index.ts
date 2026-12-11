@@ -1,13 +1,13 @@
 import type { ComponentType } from 'react';
 import type { SlideDefinition } from '@/components/deck/types';
-import { Kansi, Kehys } from '@/components/markkinointimix/slides/alku';
+import { Kansi } from '@/components/markkinointimix/slides/alku';
 import {
     AnalyysiTaulukko,
     AnalyysiTutka,
     Suositukset,
 } from '@/components/markkinointimix/slides/analyysi';
 import {
-    BrandiIdentiteetti,
+    Brandi,
     BrandiMaine,
 } from '@/components/markkinointimix/slides/brandi';
 import {
@@ -52,13 +52,18 @@ import {
 import type { DeckSectionKey } from '@/data/markkinointimix/sections';
 import { sourcesForSlide } from '@/data/markkinointimix/slide-sources';
 
+type SlideOptions = Pick<
+    SlideDefinition,
+    'transition' | 'bare' | 'stepMap' | 'backMatter'
+>;
+
 function slide(
     id: string,
     section: DeckSectionKey,
     title: string,
     steps: number,
     component: ComponentType,
-    options: Pick<SlideDefinition, 'transition' | 'bare'> = {},
+    options: SlideOptions = {},
 ): SlideDefinition {
     return {
         id,
@@ -72,139 +77,146 @@ function slide(
 }
 
 /**
+ * An appendix slide: shown complete, with no reveal steps and no speech. Its
+ * accent colour and its place in the script come from the appendix section.
+ */
+function appendix(
+    id: string,
+    title: string,
+    component: ComponentType,
+): SlideDefinition {
+    return slide(id, 'liitteet', title, 0, component, {
+        stepMap: [99],
+        backMatter: true,
+    });
+}
+
+/**
  * The presentation in order. Slide ids tie each slide to its sources
  * (slide-sources.ts) and to its part of the script (script.ts). The number
- * is how many reveal steps the slide has after its initial state.
+ * is how many key presses the slide takes after its initial state, and the
+ * step map says which of the slide's own reveal steps each press shows, so
+ * that one press can reveal several things at once.
+ *
+ * The spoken presentation ends at the thank-you slide. The reference list and
+ * the appendix slides after it are back matter: they complete the assignment
+ * but are not presented.
  */
 export const slides: SlideDefinition[] = [
     slide('kansi', 'alku', 'Kansi', 0, Kansi, { bare: true }),
-    slide('kehys', 'alku', 'Markkinointimix: neljästä seitsemään', 3, Kehys, {
-        transition: 'zoom',
-    }),
 
-    slide('yritys', 'yritys', 'Native Instruments lyhyesti', 3, Yritys, {
+    slide('yritys', 'yritys', 'Native Instruments lyhyesti', 2, Yritys, {
         transition: 'rise',
+        stepMap: [0, 2, 3],
     }),
     slide(
         'tarjooma',
         'yritys',
         'Tarjooma: lajitelma ja valikoima',
-        4,
+        1,
         Tarjooma,
-    ),
-    slide(
-        'tuote-360',
-        'yritys',
-        'NI 360: tuotteen kolme kerrosta',
-        4,
-        Tuote360,
+        { stepMap: [3, 4] },
     ),
     slide(
         'erottautuminen',
         'yritys',
         'Tarve ja erottautuminen',
-        3,
+        1,
         Erottautuminen,
+        { stepMap: [1, 2] },
     ),
 
-    slide(
-        'brandi-identiteetti',
-        'brandi',
-        'Brändin tunnisteet',
-        4,
-        BrandiIdentiteetti,
-        { transition: 'rise' },
-    ),
-    slide('brandi-maine', 'brandi', 'Brändi asiakkaan päässä', 3, BrandiMaine),
-
-    slide('ansainta', 'hinta', 'Ansaintalogiikka', 4, Ansainta, {
+    slide('brandi', 'brandi', 'Brändi', 1, Brandi, {
         transition: 'rise',
+        stepMap: [4, 5],
     }),
-    slide('strategiat', 'hinta', 'Hinnoittelustrategiat', 3, Strategiat),
-    slide('operointi', 'hinta', 'Hinnalla operointi', 4, Operointi),
 
-    slide('kanavat', 'saatavuus', 'Jakelukanavat', 4, Kanavat, {
-        transition: 'rise',
-    }),
     slide(
-        'saatavuus',
-        'saatavuus',
-        'Ulkoinen ja sisäinen saatavuus',
-        3,
-        Saatavuus,
+        'strategiat',
+        'hinta',
+        'Ansaintalogiikka ja hinnoittelustrategiat',
+        1,
+        Strategiat,
+        { transition: 'rise', stepMap: [2, 3] },
     ),
+    slide('operointi', 'hinta', 'Hinnalla operointi', 1, Operointi, {
+        stepMap: [3, 4],
+    }),
 
+    slide('kanavat', 'saatavuus', 'Saatavuus ja palveluympäristö', 1, Kanavat, {
+        transition: 'rise',
+        stepMap: [3, 4],
+    }),
+
+    slide('omat-mediat', 'viestinta', 'Omat mediat', 0, OmatMediat, {
+        transition: 'rise',
+        stepMap: [2],
+    }),
+    slide('ostetut-mediat', 'viestinta', 'Ostetut mediat', 1, OstetutMediat, {
+        stepMap: [1, 2],
+    }),
     slide(
-        'viestinta-muodot',
+        'ansaitut-mediat',
         'viestinta',
-        'Markkinointiviestinnän muodot',
-        3,
-        ViestintaMuodot,
-        { transition: 'rise' },
+        'Ansaitut mediat',
+        1,
+        AnsaitutMediat,
+        { stepMap: [1, 2] },
     ),
-    slide('omat-mediat', 'viestinta', 'Omat mediat', 2, OmatMediat),
-    slide('ostetut-mediat', 'viestinta', 'Ostetut mediat', 2, OstetutMediat),
-    slide('ansaitut-mediat', 'viestinta', 'Ansaitut mediat', 2, AnsaitutMediat),
-    slide('mediakartta', 'viestinta', 'Mediakartta', 4, Mediakartta),
-
-    slide('ymparisto', 'ymparisto', 'Palveluympäristö', 2, Ymparisto, {
-        transition: 'rise',
-    }),
 
     slide(
         'henkilosto',
         'henkilosto',
         'Ihmiset kilpailukeinona',
-        3,
+        1,
         Henkilosto,
-        {
-            transition: 'rise',
-        },
+        { transition: 'rise', stepMap: [2, 3] },
     ),
-    slide('sisainen', 'henkilosto', 'Sisäinen markkinointi', 4, Sisainen),
-    slide('palvelulupaus', 'henkilosto', 'Palvelulupaus', 3, Palvelulupaus),
-
-    slide('prosessi', 'prosessit', 'Palveluprosessi', 4, Prosessi, {
-        transition: 'rise',
+    slide('palvelulupaus', 'henkilosto', 'Palvelulupaus', 1, Palvelulupaus, {
+        stepMap: [2, 3],
     }),
+
     slide(
         'prosessi-arvio',
         'prosessit',
         'Asiakkaiden arvio prosessista',
-        3,
+        1,
         ProsessiArvio,
+        { transition: 'rise', stepMap: [2, 3] },
     ),
 
     slide(
         'vastuu-kolme',
         'vastuullisuus',
         'Vastuullisuuden kolme näkökulmaa',
-        3,
+        0,
         VastuuKolme,
-        { transition: 'rise' },
+        { transition: 'rise', stepMap: [3] },
     ),
     slide(
         'vastuu-sdg',
         'vastuullisuus',
         'YK:n tavoitteet ja kiertotalous',
-        3,
+        1,
         VastuuSdg,
+        { stepMap: [2, 3] },
     ),
 
-    slide('analyysi-tutka', 'analyysi', 'Kokonaiskuva', 3, AnalyysiTutka, {
+    slide('analyysi-tutka', 'analyysi', 'Kokonaiskuva', 2, AnalyysiTutka, {
         transition: 'zoom',
+        stepMap: [1, 2, 3],
     }),
-    slide(
-        'analyysi-taulukko',
-        'analyysi',
-        'Onnistumiset ja kehitystarpeet',
-        3,
-        AnalyysiTaulukko,
-    ),
-    slide('suositukset', 'analyysi', 'Viisi kehitysehdotusta', 3, Suositukset),
+    slide('suositukset', 'analyysi', 'Viisi kehitysehdotusta', 1, Suositukset, {
+        stepMap: [2, 3],
+    }),
 
-    slide('reflektointi', 'reflektointi', 'Reflektointi', 1, Reflektointi, {
+    slide('reflektointi', 'reflektointi', 'Reflektointi', 0, Reflektointi, {
         transition: 'rise',
+        stepMap: [1],
+    }),
+    slide('kiitos', 'reflektointi', 'Kiitos', 0, Kiitos, {
+        bare: true,
+        transition: 'zoom',
     }),
 
     ...sourcePages.map((component, index) =>
@@ -214,12 +226,29 @@ export const slides: SlideDefinition[] = [
             `Lähteet ${index + 1} / ${sourcePages.length}`,
             0,
             component,
-            index === 0 ? { transition: 'rise' } : {},
+            {
+                backMatter: true,
+                ...(index === 0 ? { transition: 'rise' as const } : {}),
+            },
         ),
     ),
 
-    slide('kiitos', 'lahteet', 'Kiitos', 0, Kiitos, {
-        bare: true,
-        transition: 'zoom',
-    }),
+    appendix('tuote-360', 'NI 360: tuotteen kolme kerrosta', Tuote360),
+    appendix('brandi-maine', 'Brändi asiakkaan päässä', BrandiMaine),
+    appendix('ansainta', 'Ansaintalogiikka: neljä rahavirtaa', Ansainta),
+    appendix('saatavuus', 'Ulkoinen ja sisäinen saatavuus', Saatavuus),
+    appendix(
+        'viestinta-muodot',
+        'Markkinointiviestinnän muodot',
+        ViestintaMuodot,
+    ),
+    appendix('mediakartta', 'Mediakartta', Mediakartta),
+    appendix('ymparisto', 'Palveluympäristö', Ymparisto),
+    appendix('sisainen', 'Sisäinen markkinointi', Sisainen),
+    appendix('prosessi', 'Palveluprosessi', Prosessi),
+    appendix(
+        'analyysi-taulukko',
+        'Onnistumiset ja kehitystarpeet',
+        AnalyysiTaulukko,
+    ),
 ];

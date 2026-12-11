@@ -258,7 +258,7 @@ const recommendations = [
         serves: 'Viestintä, brändi',
     },
     {
-        at: 3,
+        at: 2,
         title: 'Vastuullisuus näkyväksi',
         text: 'Korjaus- ja varaosapalvelu, tukiaikalupaus laitteille ja ensimmäinen vastuullisuusraportti.',
         serves: 'Vastuullisuus, ympäristö',

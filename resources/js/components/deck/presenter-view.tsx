@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight, RotateCcw, TimerReset } from 'lucide-react';
 import { useEffect, useEffectEvent, useState } from 'react';
-import { Stage } from '@/components/deck/stage';
+import { formatSlideCounter, Stage } from '@/components/deck/stage';
+import { countMainSlides } from '@/components/deck/types';
 import type { SlideDefinition, SlideScript } from '@/components/deck/types';
 import { getDeckSection } from '@/data/markkinointimix/sections';
 import { useDeckNavigation } from '@/hooks/use-deck-navigation';
@@ -61,7 +62,7 @@ export function PresenterView({
             PageUp: previous,
             Backspace: previous,
             Home: () => goTo({ index: 0, step: 0 }),
-            End: () => goTo({ index: slides.length - 1, step: 0 }),
+            End: () => goTo({ index: countMainSlides(slides) - 1, step: 0 }),
         };
         const action = actions[event.key];
 
@@ -92,7 +93,7 @@ export function PresenterView({
                 <p className="text-sm text-muted-foreground">
                     Dia{' '}
                     <span className="font-semibold text-foreground tabular-nums">
-                        {position.index + 1} / {slides.length}
+                        {formatSlideCounter(slides, position.index)}
                     </span>
                     {slide.steps > 0 && (
                         <>

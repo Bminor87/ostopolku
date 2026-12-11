@@ -183,7 +183,7 @@ export function Strategiat() {
 
     return (
         <SlideFrame
-            title="Hinnoittelustrategiat: versiointi, porrastus ja premium"
+            title="Hinta: ansaintalogiikka, strategiat ja premium"
             className="relative"
         >
             <div
@@ -244,6 +244,16 @@ export function Strategiat() {
                 </div>
 
                 <div className="flex flex-col gap-6">
+                    <div className="rounded-2xl border border-white/12 bg-white/[0.055] px-6 py-4">
+                        <p className="text-[20px] font-semibold tracking-widest text-segment-c uppercase">
+                            Ansaintalogiikka
+                        </p>
+                        <p className="mt-1 text-[25px] leading-snug text-pretty">
+                            Tilaus (NI 360), kertalisenssit (Komplete, Kontakt),
+                            laitteet sekä ilmaistuotteet, jotka tuovat uusia
+                            asiakkaita.
+                        </p>
+                    </div>
                     {strategyGroups.map((group) => (
                         <Step
                             key={group.at}

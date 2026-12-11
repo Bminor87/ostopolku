@@ -57,7 +57,7 @@ export function Ymparisto() {
                 <Shot
                     src={image('ni-360-tasot')}
                     alt="NI 360 -tilaussivun tasovertailu"
-                    number={12}
+                    number={13}
                     caption="”Myymälä”: tilaussivun tasovertailu"
                     refs="ni-360"
                     address="native-instruments.com/pages/360-subscription"
@@ -67,7 +67,7 @@ export function Ymparisto() {
                 <Shot
                     src={image('native-access')}
                     alt="Native Access -sovelluksen esittelysivu"
-                    number={13}
+                    number={14}
                     caption="”Varasto ja tiski”: Native Access -sovellus"
                     refs="ni-native-access"
                     address="native-instruments.com/pages/native-access"
@@ -405,7 +405,7 @@ export function Palvelulupaus() {
                 <Shot
                     src={image('ni-tuki')}
                     alt="Native Instrumentsin tukisivu"
-                    number={14}
+                    number={12}
                     caption="Tukisivun kolme kanavaa: tekoälychat, tietopankki ja yhteisö"
                     refs="ni-support-home"
                     address="support.native-instruments.com"

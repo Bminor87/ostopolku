@@ -1,9 +1,5 @@
 import { SevenPRing } from '@/components/deck/seven-p-ring';
-import { Insight, SlideFrame, Tag } from '@/components/deck/slide-kit';
-import { Step } from '@/components/deck/step';
-import { deckSections, sevenP } from '@/data/markkinointimix/sections';
-import { useDeckStep } from '@/hooks/use-deck-step';
-import { cn } from '@/lib/utils';
+import { sevenP } from '@/data/markkinointimix/sections';
 
 const waveBars = Array.from(
     { length: 56 },
@@ -11,29 +7,6 @@ const waveBars = Array.from(
 );
 
 const allP = sevenP.map((item) => item.key);
-const fourP = allP.slice(0, 4);
-
-const agenda = deckSections.filter((section) =>
-    ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'].includes(
-        section.number ?? '',
-    ),
-);
-
-/**
- * The English name of a competitive tool in parentheses, with the initial
- * that gives the 4P and 7P models their name picked out.
- */
-function English({ word }: { word: string }) {
-    return (
-        <span className="text-muted-foreground italic">
-            (
-            <span className="font-semibold text-foreground not-italic">
-                {word.charAt(0)}
-            </span>
-            {word.slice(1)})
-        </span>
-    );
-}
 
 export function Kansi() {
     return (
@@ -95,99 +68,5 @@ export function Kansi() {
                 </span>
             </SevenPRing>
         </div>
-    );
-}
-
-export function Kehys() {
-    const step = useDeckStep();
-
-    return (
-        <SlideFrame
-            title="Markkinointimix: neljästä seitsemään"
-            className="grid grid-cols-[680px_1fr] items-center gap-12"
-        >
-            <SevenPRing
-                size={680}
-                highlights={step === 0 ? fourP : allP}
-                drawn={step === 0 ? 4 : 7}
-                showLabels
-            >
-                <span
-                    key={step === 0 ? '4P' : '7P'}
-                    className="animate-pop text-[110px] font-semibold tracking-tight"
-                >
-                    {step === 0 ? '4P' : '7P'}
-                </span>
-            </SevenPRing>
-
-            <div className="flex flex-col gap-5">
-                <div>
-                    <Tag kind="teoria" />
-                    <p className="mt-3 text-[28px] leading-snug text-pretty">
-                        Markkinointimix on{' '}
-                        <strong>kilpailukeinojen kokonaisuus</strong>, jolla
-                        yritys vaikuttaa asiakkaisiin ja tavoittelee
-                        markkinoinnin tavoitteitaan. Klassikko on 4P. Nimi tulee
-                        englannista: tuote <English word="Product" />, hinta{' '}
-                        <English word="Price" />, saatavuus{' '}
-                        <English word="Place" /> ja viestintä{' '}
-                        <English word="Promotion" />.
-                    </p>
-                </div>
-
-                <Step at={1}>
-                    <p className="text-[28px] leading-snug text-pretty">
-                        Palveluissa neljä ei riitä. Mukaan tulevat{' '}
-                        <strong className="text-brand">ihmiset</strong>{' '}
-                        <English word="People" />,{' '}
-                        <strong className="text-segment-c">prosessit</strong>{' '}
-                        <English word="Processes" /> ja{' '}
-                        <strong className="text-segment-b">
-                            palveluympäristö
-                        </strong>{' '}
-                        <English word="Physical evidence" />.
-                    </p>
-                </Step>
-
-                <Step at={2}>
-                    <p className="mb-2 text-[20px] font-semibold tracking-widest text-muted-foreground uppercase">
-                        Esityksen kulku
-                    </p>
-                    <ol className="grid grid-flow-col grid-cols-2 grid-rows-5 gap-x-8 gap-y-1.5">
-                        {agenda.map((section, index) => (
-                            <li
-                                key={section.key}
-                                className={cn(
-                                    'flex items-center gap-3 text-[23px] transition-all duration-500',
-                                    step >= 2
-                                        ? 'translate-x-0 opacity-100'
-                                        : 'translate-x-6 opacity-0',
-                                )}
-                                style={{
-                                    transitionDelay: `${index * 60}ms`,
-                                }}
-                            >
-                                <span
-                                    className="flex size-8 shrink-0 items-center justify-center rounded-full text-[17px] font-semibold text-black"
-                                    style={{ background: section.color }}
-                                >
-                                    {section.number}
-                                </span>
-                                {section.title}
-                            </li>
-                        ))}
-                    </ol>
-                </Step>
-
-                <Step at={3}>
-                    <Insight label="Väitteeni">
-                        Tuote saa asiakkaan aloittamaan tilauksen. Jatkaako hän
-                        sitä, riippuu hinnasta ja palvelusta eli ihmisistä ja
-                        prosesseista. Juuri ne ovat NI:n heikoimmat
-                        kilpailukeinot.
-                    </Insight>
-                </Step>
-            </div>
-        </SlideFrame>
     );
 }

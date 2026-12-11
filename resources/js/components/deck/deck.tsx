@@ -13,6 +13,7 @@ import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useEffect, useEffectEvent, useState } from 'react';
 import { Stage } from '@/components/deck/stage';
+import { countMainSlides } from '@/components/deck/types';
 import type { SlideDefinition } from '@/components/deck/types';
 import { getDeckSection } from '@/data/markkinointimix/sections';
 import { useDeckNavigation } from '@/hooks/use-deck-navigation';
@@ -120,7 +121,7 @@ export function Deck({ slides }: { slides: SlideDefinition[] }) {
             PageUp: previous,
             Backspace: previous,
             Home: () => goTo({ index: 0, step: 0 }),
-            End: () => goTo({ index: slides.length - 1, step: 0 }),
+            End: () => goTo({ index: countMainSlides(slides) - 1, step: 0 }),
             o: () => togglePanel('overview'),
             O: () => togglePanel('overview'),
             n: openPresenterView,

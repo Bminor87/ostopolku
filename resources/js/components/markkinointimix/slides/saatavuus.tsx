@@ -71,10 +71,32 @@ const channels = [
     },
 ];
 
+const reachLabel =
+    'text-[20px] font-semibold tracking-wider text-segment-d uppercase';
+
+const reachExternal: MarkedItem[] = [
+    { kind: 'plus', text: 'Auki aina, hinnat euroina, toimitus minuuteissa' },
+    {
+        kind: 'minus',
+        text: 'Ei suomea eikä puhelinnumeroa: yhteys alkaa tekoälychatista',
+    },
+];
+
+const reachInternal: MarkedItem[] = [
+    {
+        kind: 'plus',
+        text: 'Kokonaan digitaalinen: verkkokauppa ja Native Access',
+    },
+    {
+        kind: 'minus',
+        text: 'Hinnat eivät näy tilaussivulla ennen kokeilun aloittamista',
+    },
+];
+
 export function Kanavat() {
     return (
         <SlideFrame
-            title="Jakelukanavat: kolme reittiä, yksi portti"
+            title="Saatavuus ja palveluympäristö: kolme reittiä, yksi portti"
             className="flex flex-col gap-8"
         >
             <div className="grid grid-cols-[270px_1fr_290px_200px] items-stretch gap-0">
@@ -157,36 +179,35 @@ export function Kanavat() {
 
             <Step at={4} className="mt-auto grid grid-cols-3 gap-5">
                 <Panel className="py-5">
-                    <p className="text-[20px] font-semibold tracking-wider text-segment-d uppercase">
-                        Jakelustrategia
-                    </p>
-                    <p className="mt-2 text-[25px] leading-snug text-pretty">
-                        Selektiivinen: mukana vain alan erikoisliikkeitä. NI 360
-                        on eksklusiivinen NI:n omassa kanavassa.
+                    <p className={reachLabel}>Jakelu ja logistiikka</p>
+                    <p className="mt-2 text-[23px] leading-snug text-pretty">
+                        Selektiivinen jakelu: vain alan erikoisliikkeitä,
+                        Suomessa kaksi. NI 360 myydään vain NI:n omassa
+                        kanavassa. Ohjelmisto on käytössä minuuteissa.
                     </p>
                     <Tag kind="pohdinta" className="mt-3 text-[15px]">
                         Oma tulkinta
                     </Tag>
                 </Panel>
                 <Panel className="py-5">
-                    <p className="text-[20px] font-semibold tracking-wider text-segment-d uppercase">
-                        Logistiikka
-                    </p>
-                    <p className="mt-2 text-[25px] leading-snug text-pretty">
-                        Ohjelmisto on käytössä minuuteissa. Laitteet lähtevät
-                        varastoista Saksasta, Kaliforniasta ja Hongkongista,
-                        useimpiin maihin ilman toimitusmaksua.
-                    </p>
+                    <p className={reachLabel}>Ulkoinen saatavuus</p>
+                    <MarkedList
+                        items={reachExternal}
+                        at={4}
+                        className="mt-3 gap-3"
+                        textClassName="text-[23px]"
+                    />
                 </Panel>
                 <Panel className="py-5">
-                    <p className="text-[20px] font-semibold tracking-wider text-segment-d uppercase">
-                        Kivijalka Suomessa
+                    <p className={reachLabel}>
+                        Sisäinen saatavuus ja palveluympäristö
                     </p>
-                    <p className="mt-2 text-[25px] leading-snug text-pretty">
-                        NI:n jälleenmyyjähaku löytää kaksi liikettä: DLX Music
-                        Helsingistä ja F-Musiikin Seinäjoelta. Omia myymälöitä
-                        ei ole.
-                    </p>
+                    <MarkedList
+                        items={reachInternal}
+                        at={4}
+                        className="mt-3 gap-3"
+                        textClassName="text-[23px]"
+                    />
                 </Panel>
             </Step>
         </SlideFrame>
