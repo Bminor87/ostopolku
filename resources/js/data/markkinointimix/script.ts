@@ -5,6 +5,9 @@ import type { SlideScript } from '@/components/deck/types';
  * spoken during the reveal step it names, so the script page, the
  * downloadable document and the presenter view all stay in step with the
  * slides.
+ *
+ * The script assumes listeners who have never heard of the company or of
+ * music software, so every product name is explained when it first comes up.
  */
 export const slideScripts: SlideScript[] = [
     {
@@ -12,8 +15,19 @@ export const slideScripts: SlideScript[] = [
         blocks: [
             {
                 step: 0,
-                text: 'Hei kaikki! Olen Jesse Hellman. Jatkan samasta yrityksestä kuin ensimmäisessä oppimistehtävässä: Native Instrumentsista ja sen NI 360 -tilauksesta. Tänään käyn läpi, miten yritys käyttää markkinoinnin seitsemää kilpailukeinoa. Samalla kerron, missä se mielestäni onnistuu ja missä horjuu.',
+                text: 'Hei kaikki! Olen Jesse Hellman. Aiheeni on saksalainen yritys Native Instruments ja sen tilauspalvelu NI 360. Yritys ei varmasti ole kaikille tuttu, joten aloitan perusasioista.',
             },
+            {
+                step: 0,
+                text: 'Suuri osa nykyisestä musiikista tehdään tietokoneella. Kun elokuvassa soi sinfoniaorkesteri, sen on voinut soittaa yksi ihminen koskettimistolla. Äänet tulevat ohjelmistosoittimesta. Se on tietokoneohjelma, johon oikean soittimen jokainen ääni on äänitetty valmiiksi.',
+            },
+            {
+                step: 0,
+                text: 'Native Instruments tekee näitä ohjelmistosoittimia. NI 360 on ikään kuin musiikintekijän Netflix: kuukausimaksulla saa käyttöönsä koko soitinvalikoiman. Tänään käyn läpi, miten yritys käyttää markkinoinnin seitsemää kilpailukeinoa ja missä se mielestäni onnistuu ja horjuu.',
+            },
+        ],
+        guesses: [
+            'Johdannon taustatieto musiikin tekemisestä tietokoneella on omaa alan tuntemustani, ei lähteistä poimittua.',
         ],
     },
     {
@@ -42,15 +56,15 @@ export const slideScripts: SlideScript[] = [
         blocks: [
             {
                 step: 0,
-                text: 'Native Instruments on berliiniläinen yritys, joka tekee ohjelmistoja ja laitteita musiikin tekemiseen. Yhtiön mukaan se on toiminut Berliinissä kolmekymmentä vuotta. Rekisteröityneitä käyttäjiä on uuden omistajan mukaan yli 25 miljoonaa.',
+                text: 'Native Instruments on berliiniläinen yritys, joka on tehnyt musiikin tekemisen ohjelmistoja ja laitteita kolmekymmentä vuotta. Pieni se ei ole: rekisteröityneitä käyttäjiä on uuden omistajan mukaan yli 25 miljoonaa.',
             },
             {
                 step: 1,
-                text: 'Viime vuodet ovat olleet myrskyisiä. NI 360 -tilaus esiteltiin toukokuussa 2024. Tammikuussa 2026 yhtiö hakeutui maksukyvyttömyysmenettelyyn, ja toukokuussa sen ostamisesta sopi yhdysvaltalainen inMusic, joka omistaa muun muassa Akain ja Moogin.',
+                text: 'Viime vuodet ovat olleet myrskyisiä. Tilauspalvelu NI 360 esiteltiin toukokuussa 2024. Tammikuussa 2026 yhtiö hakeutui maksukyvyttömyysmenettelyyn, eli se ei enää selvinnyt veloistaan. Toukokuussa yhdysvaltalainen soitinalan konserni inMusic sopi sen ostamisesta.',
             },
             {
                 step: 2,
-                text: 'Kauppa astui voimaan heinäkuussa. Samalla konserni purettiin: iZotope myytiin Boris FX:lle, ja Plugin Alliance ja Brainworx palasivat perustajalleen. Elokuussa uutisoitiin Britannian toimiston sulkemisesta ja noin sadasta irtisanotusta. Tätä lukua inMusic ei ole vahvistanut.',
+                text: 'Kauppa astui voimaan heinäkuussa. Elokuussa uutisoitiin Britannian toimiston sulkemisesta ja noin sadasta irtisanotusta. Tätä lukua uusi omistaja ei ole vahvistanut.',
             },
             {
                 step: 3,
@@ -67,19 +81,19 @@ export const slideScripts: SlideScript[] = [
             },
             {
                 step: 1,
-                text: 'Ensimmäinen tuoteryhmä on ohjelmistot. Laskin verkkokaupasta kuusi Komplete-pakettia, yli seitsemänsataa soitinta, 35 efektiä ja noin 350 äänipakettia.',
+                text: 'Ensimmäinen tuoteryhmä on ohjelmistot. Laskin verkkokaupasta yli seitsemänsataa ohjelmistosoitinta flyygeleistä syntetisaattoreihin. Lisäksi on efektejä, jotka muokkaavat ääntä, ja valmiita äänipaketteja. Komplete on paketti, jossa näitä myydään isona nippuna.',
             },
             {
                 step: 2,
-                text: 'Toinen ryhmä on laitteet: koskettimistot, Maschine-rumpukoneet ja Traktor-DJ-ohjaimet. Niitä on yhteensä vain kolmetoista.',
+                text: 'Toinen ryhmä on laitteet: koskettimistot, rumpukoneet ja DJ-ohjaimet. Ne kytketään tietokoneeseen, ja niillä ohjelmistoja soitetaan. Laitteita on vain kolmetoista.',
             },
             {
                 step: 3,
-                text: 'Kolmas ryhmä on palvelut ja alusta. Siihen kuuluvat NI 360 -tilaus, latausohjelma Native Access, NKS-yhteensopivuusstandardi ja parikymmentä ilmaistuotetta.',
+                text: 'Kolmas ryhmä on palvelut. Tärkein on NI 360 -tilaus. Tähän kuuluu myös Native Access. Se on latausohjelma, jolla kaikki NI:n tuotteet asennetaan, vähän kuin puhelimen sovelluskauppa.',
             },
             {
                 step: 4,
-                text: 'Lajitelma on siis kapea, mutta valikoima poikkeuksellisen syvä. Huomatkaa, että soittimista suurin osa on kumppanien tekemiä. NI myy ennen kaikkea alustaa, jolle muut rakentavat.',
+                text: 'Lajitelma on siis kapea, mutta valikoima poikkeuksellisen syvä. Huomatkaa, että soittimista suurin osa on muiden yritysten tekemiä. NI myy ennen kaikkea alustaa, jolle muut rakentavat, samaan tapaan kuin pelikonsolin valmistaja.',
             },
         ],
         guesses: [
@@ -91,23 +105,23 @@ export const slideScripts: SlideScript[] = [
         blocks: [
             {
                 step: 0,
-                text: 'Tarkennetaan itse tuotteeseen. Tuotetta voi tarkastella kolmena kerroksena, ja rakentaminen aloitetaan aina ytimestä.',
+                text: 'Tarkennetaan tilaukseen. Tuotetta voi tarkastella kolmena kerroksena, ja rakentaminen aloitetaan aina ytimestä.',
             },
             {
                 step: 1,
-                text: 'Ydinhyöty ei ole ohjelmisto vaan lopputulos: ammattitason soundi ideasta valmiiksi kappaleeksi ilman suurta kertainvestointia.',
+                text: 'Ydinhyöty ei ole ohjelmisto vaan lopputulos: ammattilaiselta kuulostava musiikki ilman suurta kertainvestointia.',
             },
             {
                 step: 2,
-                text: 'Perustuote on se, mitä tilaaja konkreettisesti saa. Pro-tasolla se on yli 150 pluginia, 24 000 loopia ja ääntä sekä täysi Kontakt 8.',
+                text: 'Perustuote on se, mitä tilaaja konkreettisesti saa. Kalleimmalla Pro-tasolla se on yli 150 pluginia. Plugin tarkoittaa lisäosaa eli soitinta tai efektiä, joka toimii musiikintekoohjelman sisällä. Mukana on myös Kontakt, josta kerron kohta lisää.',
             },
             {
                 step: 3,
-                text: 'Laajennettu tuote tuo lisäarvon: kahden viikon ilmainen kokeilu, asennus kolmelle koneelle, uudet tuotteet mukaan puolen vuoden viiveellä sekä tuki ja yhteisö.',
+                text: 'Laajennettu tuote tuo lisäarvon: kahden viikon ilmainen kokeilu, asennus kolmelle koneelle sekä tuki ja käyttäjäyhteisö.',
             },
             {
                 step: 4,
-                text: 'Sitten palvelutuotteen tärkein piirre: omistusoikeus ei siirry. Kun tilaus päättyy, soittimet lakkaavat toimimasta. Sisältökin voi muuttua. iZotopen tuotteet poistuivat uusilta tilaajilta elokuussa, kun brändi myytiin.',
+                text: 'Sitten palvelutuotteen tärkein piirre: omistusoikeus ei siirry. Kun tilaus päättyy, soittimet lakkaavat toimimasta, aivan kuin sarjat katoavat, kun suoratoistopalvelun tilaus loppuu. Sisältökin voi muuttua: yhden myydyn brändin tuotteet poistuivat uusilta tilaajilta elokuussa.',
             },
         ],
     },
@@ -116,19 +130,19 @@ export const slideScripts: SlideScript[] = [
         blocks: [
             {
                 step: 0,
-                text: 'Mitä tarvetta tilaus tyydyttää? Persoonani Aleksi on elokuvasäveltäjä. Hän tarvitsee laajan ja ajan tasalla olevan soundivalikoiman heti, ilman tuhansien eurojen kertaostoa.',
+                text: 'Mitä tarvetta tilaus tyydyttää? Ensimmäisessä tehtävässä loin asiakaspersoonan, elokuvasäveltäjä Aleksin. Hän tarvitsee laajan ja ajan tasalla olevan soitinvalikoiman heti, ilman tuhansien eurojen kertaostoa.',
             },
             {
                 step: 1,
-                text: 'Kilpailijoita riittää. Vertailussa näkyy kaksi asiaa. NI 360 Pro on selvästi kallein, ja sisältöä mitataan muuallakin sadoissa tai tuhansissa tuotteissa.',
+                text: 'Kilpailevia tilauspalveluja on useita. Vertailussa näkyy kaksi asiaa: NI 360 Pro on selvästi kallein, ja sisältöä on muillakin satoja tai tuhansia tuotteita.',
             },
             {
                 step: 2,
-                text: 'NI erottuu alustalla. Kontaktia pidetään alansa standardina, ja NKS liittää yli kaksituhatta soitinta ja efektiä NI:n laitteisiin. Heikkous on omistus: Slate Digitalin ja Plugin Alliancen tilaaja saa joka vuosi tuotteita pysyvästi omakseen, NI:n tilaaja ei mitään.',
+                text: 'NI erottuu Kontaktilla. Se on ohjelma, jonka sisällä satojen muiden valmistajien soittimet toimivat, ja alan lehti pitää sitä standardina. Heikkous on omistus: taulukon kahdella kilpailijalla tilaaja saa joka vuosi tuotteita omakseen, NI:llä ei mitään.',
             },
             {
                 step: 3,
-                text: 'Elinkaarella tulkitsen tilanteen näin: Kontakt ja Komplete ovat kypsiä tuotteita, mutta NI 360 on vasta kasvuvaiheessa. Sen pitää vielä todistaa arvonsa.',
+                text: 'Elinkaarella tulkitsen tilanteen näin: Kontakt on kypsä tuote, mutta NI 360 on vasta kasvuvaiheessa. Sen pitää vielä todistaa arvonsa.',
             },
         ],
         guesses: [
@@ -144,15 +158,15 @@ export const slideScripts: SlideScript[] = [
             },
             {
                 step: 1,
-                text: 'Logo uudistettiin vuonna 2023. Se on NI-monogrammi, jossa N on yksi jatkuva viiva ja I pystypalkki. Vieressä on yrityksen nimi suuraakkosin.',
+                text: 'Logo uudistettiin vuonna 2023: pelkistetty NI-kirjainyhdistelmä ja yrityksen nimi suuraakkosin.',
             },
             {
                 step: 2,
-                text: 'Brändivärit ovat käytännössä musta, valkoinen ja harmaa. Omaa korostusväriä ei ole, vaan väri tulee tuotekuvista. Tämä on oma havaintoni sivuston tyyleistä, sillä brändiohjeistoa NI ei ole julkaissut.',
+                text: 'Brändivärit ovat musta, valkoinen ja harmaa. Tämä on oma havaintoni, sillä brändiohjeistoa NI ei ole julkaissut.',
             },
             {
                 step: 3,
-                text: 'Virallista slogania en löytänyt. Pääotsikoissa toistuu kaksi lausetta: yritysesittelyssä puhutaan äänen tulevaisuuden tutkimisesta ja tilaussivulla polusta ensimmäisestä kipinästä viimeiseen silaukseen.',
+                text: 'Virallista slogania en löytänyt. Pääotsikoissa puhutaan äänen tulevaisuuden tutkimisesta ja polusta ensimmäisestä kipinästä viimeiseen silaukseen.',
             },
             {
                 step: 4,
@@ -172,11 +186,11 @@ export const slideScripts: SlideScript[] = [
             },
             {
                 step: 1,
-                text: 'Brändiarkkitehtuuri on selkeä: yksi yritysbrändi ja sen alla vahvat tuotebrändit, kuten Komplete, Kontakt, Maschine ja Traktor.',
+                text: 'Brändiarkkitehtuuri on selkeä: yksi yritysbrändi ja sen alla tuotebrändit. Komplete on soitinpaketti, Kontakt soitinalusta, Maschine rumpukone ja Traktor DJ-laitteisto.',
             },
             {
                 step: 2,
-                text: 'Tuotebrändien maine on erinomainen. Sound On Sound -lehti pitää Kontaktia alansa standardina, ja Kontakt 8 palkittiin tänä vuonna lehden vuoden ohjelmistosoittimena. Yritysbrändiä taas ovat murentaneet logouudistus, jota käyttäjät pitivät vaikealukuisena, maksukyvyttömyys, irtisanomiset ja Trustpilotin arvosana 1,9.',
+                text: 'Tuotebrändien maine on erinomainen: ammattilehti Sound On Sound palkitsi Kontaktin tänä vuonna vuoden ohjelmistosoittimena. Yritysbrändiä taas ovat murentaneet vaikealukuisena pidetty logouudistus, maksukyvyttömyys ja irtisanomiset. Arviosivusto Trustpilotissa asiakkaiden antama arvosana on 1,9 viidestä.',
             },
             {
                 step: 3,
@@ -193,11 +207,11 @@ export const slideScripts: SlideScript[] = [
             },
             {
                 step: 1,
-                text: 'Ensimmäinen on tilaajamalli eli NI 360. Se maksaa 15, 25 tai 55 euroa kuukaudessa ja tuo toistuvaa, ennustettavaa tuloa.',
+                text: 'Ensimmäinen on tilaajamalli eli NI 360. Se maksaa tasosta riippuen 15, 25 tai 55 euroa kuukaudessa ja tuo toistuvaa, ennustettavaa tuloa.',
             },
             {
                 step: 2,
-                text: 'Toinen on lisensointi eli perinteinen kertaosto. Komplete 26 maksaa versiosta riippuen 99 eurosta lähes kahteentuhanteen euroon, ja päivityksistä maksetaan erikseen.',
+                text: 'Toinen on lisensointi eli perinteinen kertaosto. Komplete-soitinpaketti maksaa versiosta riippuen 99 eurosta lähes kahteentuhanteen euroon, ja uusista versioista maksetaan erikseen.',
             },
             {
                 step: 3,
@@ -205,7 +219,7 @@ export const slideScripts: SlideScript[] = [
             },
             {
                 step: 4,
-                text: 'Neljäs on freemium ja alusta. Ilmaistuotteet houkuttelevat käyttäjän sisään, ja kumppanien kirjastot myydään NI:n kaupassa. Oma huomioni: tilaus tasaa kassavirtaa, mutta se kilpailee yhtiön omien kertaostojen kanssa.',
+                text: 'Neljäs on freemium ja alusta. Ilmaiset soittimet houkuttelevat käyttäjän sisään, ja muiden valmistajien soittimia myydään NI:n kaupassa. Oma huomioni: tilaus tasaa kassavirtaa, mutta se kilpailee yhtiön omien kertaostojen kanssa.',
             },
         ],
     },
@@ -222,11 +236,11 @@ export const slideScripts: SlideScript[] = [
             },
             {
                 step: 2,
-                text: 'Hintaporrastusta on monenlaista. Opiskelija saa puolet pois, vuositilauksen saa kymmenen kuukauden hinnalla ja päivittäjän hinta riippuu siitä, minkä version hän omistaa. Kertaostoissa käytetään psykologisia ysihintoja.',
+                text: 'Hintaporrastusta on monenlaista. Opiskelija saa puolet pois, ja vuositilauksen saa kymmenen kuukauden hinnalla. Kertaostoissa käytetään psykologisia ysihintoja.',
             },
             {
                 step: 3,
-                text: 'Kokonaisuutena hinnoittelu on arvo- ja imagoperusteista. Pro maksaa 55 euroa, kun kilpailevat tilaukset maksavat 15–30 dollaria. Hinta ei perustu kustannuksiin vaan Kontaktin asemaan.',
+                text: 'Kokonaisuutena hinnoittelu on arvo- ja imagoperusteista. Pro maksaa 55 euroa, kun kilpailevat tilaukset maksavat 15–30 dollaria. Hinta nojaa Kontaktin asemaan, ei kustannuksiin.',
             },
         ],
     },
@@ -235,19 +249,19 @@ export const slideScripts: SlideScript[] = [
         blocks: [
             {
                 step: 0,
-                text: 'Strategia on yksi asia, arki toinen. Hinnalla operointi tarkoittaa hinnan tilapäistä muuttamista myynnin vauhdittamiseksi, ja sitä NI tekee paljon.',
+                text: 'Strategia on yksi asia, arki toinen. Hinnalla operointi tarkoittaa tilapäisiä hinnanmuutoksia, ja niitä NI tekee paljon.',
             },
             {
                 step: 1,
-                text: 'Vuonna 2025 kampanjat seurasivat toisiaan: kesällä alennusmyynti, jossa orkesterisarja lähti 90 prosentin alennuksella, Black Fridayna tilaus vuodeksi yhdeksän kuukauden hinnalla ja joulukuussa ilmaislahjoja sekä ostoskorin mukaan kasvava alennus.',
+                text: 'Vuonna 2025 kampanjat seurasivat toisiaan: kesällä alennusmyynti, jossa yksi soitinsarja lähti 90 prosentin alennuksella, Black Fridayna tilaus vuodeksi yhdeksän kuukauden hinnalla ja joulukuussa ilmaislahjoja.',
             },
             {
                 step: 2,
-                text: 'Kesällä 2026, kesken maksukyvyttömyyden, alennus oli enää 30 prosenttia. Nyt joulukuussa uusi omistaja myy Komplete 26:ta ensimmäistä kertaa puoleen hintaan.',
+                text: 'Kesällä 2026, kesken maksukyvyttömyyden, alennus oli enää 30 prosenttia. Nyt joulukuussa uusi omistaja myy Komplete-pakettia ensimmäistä kertaa puoleen hintaan.',
             },
             {
                 step: 3,
-                text: 'Arjessa käytetään muitakin keinoja: e-kuponki rekisteröinnistä, hintasuoja sekä laitteen ja ohjelmiston paketit. Pron hintaa on myös nostettu viidestäkymmenestä 55 euroon.',
+                text: 'Samaan aikaan Pro-tilauksen hintaa on nostettu viidestäkymmenestä 55 euroon. Kertaostoja siis alennetaan ja tilausta kallistetaan.',
             },
             {
                 step: 4,
@@ -264,19 +278,19 @@ export const slideScripts: SlideScript[] = [
             },
             {
                 step: 1,
-                text: 'Suora kanava on NI:n oma verkkokauppa. NI 360:tä myydään vain sitä kautta, ilman välikäsiä.',
+                text: 'Suora kanava on NI:n oma verkkokauppa. NI 360 -tilausta myydään vain sitä kautta, ilman välikäsiä.',
             },
             {
                 step: 2,
-                text: 'Kertalisenssejä ja laitteita myyvät myös jälleenmyyjät, kuten Thomann ja helsinkiläinen DLX Music. Tämä on yksiportainen kanava.',
+                text: 'Kertaostoja ja laitteita myyvät myös soitinliikkeet, kuten saksalainen verkkokauppa Thomann ja helsinkiläinen DLX Music. Tämä on yksiportainen kanava.',
             },
             {
                 step: 3,
-                text: 'Laitteissa väliin tulee osassa maista vielä maan jakelija. Huomatkaa kuitenkin oikea reuna: reitistä riippumatta ohjelmistot ladataan Native Access -sovelluksella. Se on yhteinen portti.',
+                text: 'Laitteissa väliin tulee joissakin maissa vielä jakelija. Ostopaikasta riippumatta ohjelmistot kuitenkin ladataan samalla Native Access -latausohjelmalla.',
             },
             {
                 step: 4,
-                text: 'Jakelu on tulkintani mukaan selektiivistä, eli mukana on vain alan erikoisliikkeitä. Ohjelmisto on käytössä minuuteissa, ja laitteet lähtevät kolmesta varastosta. Kivijalkaverkosto on ohut: NI:n jälleenmyyjähaku löytää Suomesta kaksi liikettä.',
+                text: 'Jakelu on tulkintani mukaan selektiivistä, eli mukana on vain alan erikoisliikkeitä. Kivijalkaverkosto on ohut: NI:n jälleenmyyjähaku löytää Suomesta kaksi liikettä.',
             },
         ],
         guesses: [
@@ -296,7 +310,7 @@ export const slideScripts: SlideScript[] = [
             },
             {
                 step: 2,
-                text: 'Sisäinen saatavuus kertoo, onko asiointi perillä vaivatonta. Valikko ja tasokortit ovat selkeät. Hinnat sen sijaan eivät näy tilaussivulla ennen kokeilun aloittamista, ja Pro-taso vaatii jopa teratavun levytilaa.',
+                text: 'Sisäinen saatavuus kertoo, onko asiointi perillä vaivatonta. Tasovertailu on selkeä, mutta hinnat eivät näy ennen kokeilun aloittamista. Lisäksi Pro-tason soittimet vievät jopa teratavun levytilaa, eli enemmän kuin monessa kannettavassa on.',
             },
             {
                 step: 3,
@@ -313,11 +327,11 @@ export const slideScripts: SlideScript[] = [
             },
             {
                 step: 1,
-                text: 'Mainontaa on paljon: Metan mainoskirjastossa oli joulukuun alussa noin 140 aktiivista mainosta Suomeen. Myynninedistämistä ovat kampanjat, ilmainen kokeilu ja arvonnat. Henkilökohtaista myyntityötä kuluttajille ei juuri ole.',
+                text: 'Mainontaa on paljon: Facebookin ja Instagramin julkisessa mainoskirjastossa oli joulukuun alussa noin 140 aktiivista NI:n mainosta Suomeen. Myynninedistämistä ovat kampanjat ja ilmainen kokeilu. Henkilökohtaista myyntityötä ei juuri ole.',
             },
             {
                 step: 2,
-                text: 'Tiedotus on hiljentynyt, sillä uusin lehdistötiedote on heinäkuulta. Suoramarkkinointi toimii: uutiskirje, muistutusviesti ennen kokeilun loppua ja ilmoitukset Native Accessissa.',
+                text: 'Tiedotus on hiljentynyt, sillä uusin lehdistötiedote on heinäkuulta. Suoramarkkinointi toimii: uutiskirje, muistutusviesti ennen kokeilun loppua ja ilmoitukset latausohjelmassa.',
             },
             {
                 step: 3,
@@ -337,7 +351,7 @@ export const slideScripts: SlideScript[] = [
             },
             {
                 step: 1,
-                text: 'Tässä neljä esimerkkiä: tilaussivu, blogin säveltäjähaastattelu, YouTube-kanava ja oma yhteisöfoorumi. Blogijuttu on suunnattu juuri Aleksin kaltaiselle säveltäjälle, ja sen lopussa ohjataan kokeilemaan tilausta.',
+                text: 'Tässä neljä esimerkkiä: tilaussivu, blogin säveltäjähaastattelu, YouTube-kanava ja oma keskustelufoorumi. Blogijutun lopussa lukija ohjataan kokeilemaan tilausta.',
             },
             {
                 step: 2,
@@ -350,11 +364,11 @@ export const slideScripts: SlideScript[] = [
         blocks: [
             {
                 step: 0,
-                text: 'Ostetuissa medioissa näkyvyydestä maksetaan. Kuvassa on Metan mainoskirjasto, jossa NI:n mainokset koskevat lähes yksinomaan Cyber Sale -kampanjaa.',
+                text: 'Ostetuissa medioissa näkyvyydestä maksetaan. Kuvassa on Metan mainoskirjasto, jossa NI:n mainokset koskevat lähes yksinomaan joulukuun alennuskampanjaa.',
             },
             {
                 step: 1,
-                text: 'Toinen ostettu kanava ovat sisällöntuottajat. Tubettajan videon kuvauksessa on kumppanuuslinkki, ja NI maksaa palkkion toteutuneesta myynnistä.',
+                text: 'Toinen ostettu kanava ovat sisällöntuottajat. Tubettajan videon kuvauksessa on kumppanuuslinkki, ja NI maksaa palkkion jokaisesta sen kautta syntyneestä kaupasta.',
             },
             {
                 step: 2,
@@ -370,7 +384,7 @@ export const slideScripts: SlideScript[] = [
         blocks: [
             {
                 step: 0,
-                text: 'Ansaittu media on julkisuutta, jota ei voi ostaa. Asiantuntijalehden arvio Kontakt 8:sta on kiittävä.',
+                text: 'Ansaittu media on julkisuutta, jota ei voi ostaa. Ammattilehden arvio Kontaktin uusimmasta versiosta on kiittävä.',
             },
             {
                 step: 1,
@@ -391,15 +405,15 @@ export const slideScripts: SlideScript[] = [
             },
             {
                 step: 1,
-                text: 'Omia medioita ovat verkkosivu, blogi, somekanavat, uutiskirje ja Native Access.',
+                text: 'Omia medioita ovat verkkosivu, blogi, somekanavat, uutiskirje ja latausohjelma.',
             },
             {
                 step: 2,
-                text: 'Ostettuja ovat Meta-mainonta, kumppanuuslinkit ja maksettu videolevitys.',
+                text: 'Ostettuja ovat somemainonta, kumppanuuslinkit ja maksettu videolevitys.',
             },
             {
                 step: 3,
-                text: 'Ansaittuja ovat lehtiarviot, palkinnot, asiakasarviot ja uutiset. Neljäs ryhmä on kumppanimediat, esimerkiksi jälleenmyyjien brändisivut. Niistä löysin ainoan suomenkielisen NI-sisällön.',
+                text: 'Ansaittuja ovat lehtiarviot, palkinnot, asiakasarviot ja uutiset. Soitinliikkeiden sivuilta löysin ainoan suomenkielisen NI-sisällön.',
             },
             {
                 step: 4,
@@ -416,11 +430,11 @@ export const slideScripts: SlideScript[] = [
             },
             {
                 step: 1,
-                text: 'Native Access taas on varasto ja tiski: sieltä tilaaja lataa ja päivittää kaiken.',
+                text: 'Latausohjelma Native Access taas on varasto ja tiski: sieltä tilaaja lataa ja päivittää kaiken.',
             },
             {
                 step: 2,
-                text: 'Asiakas on huomioitu ilmeessä ja saavutettavuudessa. Apuohjelma lukee ohjaimen toiminnot ääneen näkövammaiselle muusikolle. Heikkous on, että kivijalkaa ei ole: jos sovellus ei toimi, koko palveluympäristö on kiinni.',
+                text: 'Asiakas on huomioitu ilmeessä ja saavutettavuudessa. Apuohjelma lukee laitteen toiminnot ääneen näkövammaiselle muusikolle. Heikkous on, että kivijalkaa ei ole: jos latausohjelma ei toimi, koko palveluympäristö on kiinni.',
             },
         ],
     },
@@ -437,7 +451,7 @@ export const slideScripts: SlideScript[] = [
             },
             {
                 step: 2,
-                text: 'NI:n kilpailuetu on ollut osaamisessa. Äänisuunnittelijat ja kehittäjät tekevät soittimista vaikeasti kopioitavia.',
+                text: 'NI:n kilpailuetu on ollut osaamisessa. Äänisuunnittelijat äänittävät ja rakentavat soittimet, ja juuri heidän työtään on vaikea kopioida.',
             },
             {
                 step: 3,
@@ -457,11 +471,11 @@ export const slideScripts: SlideScript[] = [
             },
             {
                 step: 1,
-                text: 'Tiedotus: toimitusjohtaja kiitti henkilöstöä julkisessa kirjeessä kesken kriisin. Arvioin, että arjessa tieto kulkee intranetissä ja kokouksissa, mutta kriisissä osa kuultiin ensin mediasta.',
+                text: 'Tiedotus: toimitusjohtaja kiitti henkilöstöä julkisessa kirjeessä kesken kriisin. Arvioin, että kriisissä osa tiedosta kuultiin silti ensin mediasta.',
             },
             {
                 step: 2,
-                text: 'Koulutus: vuonna 2020 kaikille tuli pakollinen koulutus tiedostamattomista ennakkoluuloista. Arvioin, että uuden omistajan keskitetyssä tuessa NI-osaaminen pitää rakentaa uudelleen.',
+                text: 'Koulutus: vuonna 2020 kaikille tuli pakollinen koulutus tiedostamattomista ennakkoluuloista. Arvioin, että uuden omistajan tuessa tuoteosaaminen pitää rakentaa uudelleen.',
             },
             {
                 step: 3,
@@ -469,7 +483,7 @@ export const slideScripts: SlideScript[] = [
             },
             {
                 step: 4,
-                text: 'Yhteishenki ja hyvinvointi: arvoissa puhutaan yhtenäisyydestä ja monimuotoisuudesta. Arvioin, että toistuva epävarmuus heikentää työhyvinvointia, ja se näkyy asiakkaalle hitaampana palveluna.',
+                text: 'Yhteishenki ja hyvinvointi: arvoissa puhutaan yhtenäisyydestä. Arvioin, että toistuva epävarmuus heikentää työhyvinvointia, ja se näkyy asiakkaalle hitaampana palveluna.',
             },
         ],
         guesses: [
@@ -488,11 +502,11 @@ export const slideScripts: SlideScript[] = [
             },
             {
                 step: 1,
-                text: 'Kirjattua palvelulupausta NI:llä ei ole, mutta markkinoinnissa luvataan kolme asiaa. Tilauksen voi perua tai vaihtaa milloin vain, ja se pitää. Projektien luvataan pysyvän tallessa, mutta usein kysytyissä kerrotaan, että ratkaisua vasta kehitetään. Tuen vasteaikaa ei luvata lainkaan.',
+                text: 'Kirjattua palvelulupausta NI:llä ei ole, mutta markkinoinnissa luvataan kolme asiaa. Tilauksen voi perua milloin vain, ja se pitää. Omien kappaleiden luvataan pysyvän tallessa, mutta ratkaisua vasta kehitetään. Tuen vasteaikaa ei luvata lainkaan.',
             },
             {
                 step: 2,
-                text: 'Asiakaspalvelu alkaa tekoälychatista, joka tekee tarvittaessa tukipyynnön asiantuntijalle. Rinnalla ovat tietopankki ja yhteisöfoorumi. Puhelinpalvelua ei ole.',
+                text: 'Asiakaspalvelu alkaa tekoälychatista, joka tekee tarvittaessa tukipyynnön asiantuntijalle. Rinnalla ovat tietopankki ja keskustelufoorumi. Puhelinpalvelua ei ole.',
             },
             {
                 step: 3,
@@ -512,15 +526,15 @@ export const slideScripts: SlideScript[] = [
             },
             {
                 step: 1,
-                text: 'Ylimmällä rivillä on asiakkaan toiminta: hän vertaa tasoja, luo tilin, asentaa, tekee musiikkia, maksaa ja lopulta peruu tai jatkaa.',
+                text: 'Ylimmällä rivillä on asiakkaan toiminta kokeilun aloittamisesta perumiseen.',
             },
             {
                 step: 2,
-                text: 'Toisella rivillä on palvelu, jonka asiakas näkee: tilaussivu, ilmainen kokeilu muistutuksineen, Native Access ja itse soittimet.',
+                text: 'Toisella rivillä on se, minkä asiakas näkee: tilaussivu, ilmainen kokeilu, latausohjelma ja itse soittimet.',
             },
             {
                 step: 3,
-                text: 'Katkoviivan alla on näkymätön toiminta, kuten lisenssipalvelimet ja automaattinen laskutus. Alin rivi näyttää, missä asiakas voi olla vuorovaikutuksessa yrityksen kanssa.',
+                text: 'Katkoviivan alla on näkymätön toiminta, kuten automaattinen laskutus, ja alimpana ovat tukikanavat.',
             },
             {
                 step: 4,
@@ -541,7 +555,7 @@ export const slideScripts: SlideScript[] = [
             },
             {
                 step: 2,
-                text: 'Yhteisö paikkaa tukea: foorumilla on yli 20 000 vastattua kysymystä.',
+                text: 'Yhteisö paikkaa tukea: NI:n keskustelufoorumilla on yli 20 000 vastattua kysymystä.',
             },
             {
                 step: 3,
@@ -558,7 +572,7 @@ export const slideScripts: SlideScript[] = [
             },
             {
                 step: 1,
-                text: 'Ekologinen vastuu: ohjelmistot toimitetaan latauksina, mikä säästää pakkauksia ja kuljetuksia. Vanhojen laitteiden, esimerkiksi ensimmäisen Maschine-rumpukoneen, tuki ja korjaus on kuitenkin lopetettu. Silloin toimivasta laitteesta tulee sähköromua.',
+                text: 'Ekologinen vastuu: ohjelmistot toimitetaan latauksina, mikä säästää pakkauksia ja kuljetuksia. Vanhojen laitteiden tuki ja korjaus on kuitenkin lopetettu. Silloin toimivasta laitteesta tulee sähköromua.',
             },
             {
                 step: 2,
@@ -566,11 +580,11 @@ export const slideScripts: SlideScript[] = [
             },
             {
                 step: 2,
-                text: 'Varjopuoliakin on. Kesällä 2020 entiset työntekijät kertoivat LinkedInissä, että johto oli sivuuttanut mustien työntekijöiden varoitukset eräästä Maschine-mainoskampanjasta eikä puuttunut rasistisiin kommentteihin sisäisissä keskusteluissa. Toimitusjohtaja pyysi anteeksi, ja yhtiö käynnisti monimuotoisuusohjelman sadantuhannen euron budjetilla. Toinen varjopuoli ovat toistuvat irtisanomiset.',
+                text: 'Varjopuoliakin on. Kesällä 2020 entiset työntekijät kertoivat LinkedInissä, että johto oli sivuuttanut mustien työntekijöiden varoitukset eräästä mainoskampanjasta eikä puuttunut rasistisiin kommentteihin sisäisissä keskusteluissa. Toimitusjohtaja pyysi anteeksi, ja yhtiö käynnisti monimuotoisuusohjelman sadantuhannen euron budjetilla. Toinen varjopuoli ovat toistuvat irtisanomiset.',
             },
             {
                 step: 3,
-                text: 'Taloudellinen vastuu: toiminta ja asiakkaiden lisenssit turvattiin maksukyvyttömyyden läpi. Kriisin taustalla olivat kuitenkin velalla rahoitetut yritysostot: velkaa oli vuoden 2023 lopussa noin 250 miljoonaa puntaa.',
+                text: 'Taloudellinen vastuu: toiminta ja asiakkaiden käyttöoikeudet turvattiin maksukyvyttömyyden läpi. Kriisin taustalla olivat kuitenkin velalla rahoitetut yritysostot: velkaa oli vuoden 2023 lopussa noin 250 miljoonaa puntaa.',
             },
         ],
     },
@@ -587,7 +601,7 @@ export const slideScripts: SlideScript[] = [
             },
             {
                 step: 2,
-                text: 'Kiertotaloudessa kulutus perustuu omistamisen sijasta palvelujen käyttämiseen. Sitran viidestä liiketoimintamallista NI:llä toteutuu selvimmin tuote palveluna. Lisäksi kertalisenssin saa myydä eteenpäin.',
+                text: 'Kiertotaloudessa kulutus perustuu omistamisen sijasta palvelujen käyttämiseen. Sitran viidestä liiketoimintamallista NI:llä toteutuu selvimmin tuote palveluna.',
             },
             {
                 step: 3,
@@ -615,7 +629,7 @@ export const slideScripts: SlideScript[] = [
             },
             {
                 step: 3,
-                text: 'Alun väitteeni siis pitää. Tuote saa asiakkaan aloittamaan tilauksen, mutta hinta, ihmiset ja prosessit ratkaisevat, jatkaako hän sitä, ja juuri ne saivat heikoimmat pisteet. Tilausmallissa tämä on ratkaisevaa, koska tulot syntyvät vasta, kun asiakas maksaa kuukaudesta toiseen.',
+                text: 'Alun väitteeni siis pitää. Tuote saa asiakkaan aloittamaan tilauksen, mutta jatkaminen riippuu hinnasta, ihmisistä ja prosesseista, ja juuri ne saivat heikoimmat pisteet. Tilausmallissa tulot syntyvät vasta, kun asiakas maksaa kuukaudesta toiseen.',
             },
         ],
         guesses: [
@@ -635,7 +649,7 @@ export const slideScripts: SlideScript[] = [
             },
             {
                 step: 2,
-                text: 'Saatavuudessa, viestinnässä ja palveluympäristössä perusta on kunnossa. Puutteita ovat suomen kieli, uutisten kanssa ristiriitainen tarina ja hauras Native Access.',
+                text: 'Saatavuudessa, viestinnässä ja palveluympäristössä perusta on kunnossa. Puutteita ovat suomen kieli, uutisten kanssa ristiriitainen tarina ja hauras latausohjelma.',
             },
             {
                 step: 3,
@@ -652,7 +666,7 @@ export const slideScripts: SlideScript[] = [
             },
             {
                 step: 1,
-                text: 'Yksi: palauta ihminen tukeen ja lupaa julkinen vasteaika. Kaksi: tee tilauksesta vuokrasta omaksi -malli, jossa tilaaja saa vuosittain jotain pysyvää, kuten Slate Digitalilla.',
+                text: 'Yksi: palauta ihminen tukeen ja lupaa julkinen vasteaika. Kaksi: tee tilauksesta vuokrasta omaksi -malli, jossa tilaaja saa vuosittain jotain pysyvää, kuten kilpailijoilla.',
             },
             {
                 step: 2,
@@ -682,7 +696,7 @@ export const slideScripts: SlideScript[] = [
         blocks: [
             {
                 step: 0,
-                text: 'Lähteet ovat näillä dioilla Haaga-Helian ohjeen mukaisesti. Teoria nojaa kurssimateriaaliin, Bergströmin ja Leppäsen kirjaan sekä avoimeen Principles of Marketing -oppikirjaan. Selaan lähdediat nopeasti läpi.',
+                text: 'Lähteet ovat näillä dioilla Haaga-Helian ohjeen mukaisesti. Teoria nojaa kurssimateriaaliin ja kahteen oppikirjaan. Selaan diat nopeasti läpi.',
             },
         ],
     },
