@@ -218,7 +218,7 @@ export function OmatMediat() {
                     src={image('ni-yhteiso')}
                     alt="Native Instrumentsin yhteisöfoorumi"
                     number={5}
-                    caption="Oma yhteisöfoorumi ja sen arvonta"
+                    caption="Oma yhteisöfoorumi"
                     refs="ni-forum"
                     address="community.native-instruments.com"
                 />
